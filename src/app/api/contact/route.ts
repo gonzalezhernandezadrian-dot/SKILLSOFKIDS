@@ -2,8 +2,13 @@ import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function POST(request: Request) {
+    if (!process.env.RESEND_API_KEY) {
+        console.error('RESEND_API_KEY is not defined');
+        return NextResponse.json({ error: 'Mail service not configured' }, { status: 500 });
+    }
     const resend = new Resend(process.env.RESEND_API_KEY);
     try {
         const body = await request.json();
